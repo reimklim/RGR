@@ -149,6 +149,16 @@
 		addEllipsoid "bush1" [-70, 16, 2.0] 3.2 1.5 1.0 0.65 mLeaf2 segs:14
 		addEllipsoid "bush2" [20, 17, 2.0] 3.2 1.5 1.0 0.65 mLeaf1 segs:14
 		addEllipsoid "bush3" [64, 16, 2.0] 3.2 1.5 1.0 0.65 mLeaf2 segs:14
+
+		-- Big springy hiding bush for the fox (rooted at ground center)
+		local hideBushRoot = Dummy pos:[0,0,0] name:"hide_bush_root"
+		addEllipsoidP "hide_bush_main" [0, 0, 8.0] 7.6 1.0 0.9 1.0 mLeaf1 hideBushRoot segs:20
+		addEllipsoidP "hide_bush_top" [-0.5, 0.2, 14.5] 5.2 1.0 0.95 0.95 mLeaf3 hideBushRoot segs:18
+		addEllipsoidP "hide_bush_l" [-5.2, 0.8, 6.0] 4.5 1.0 0.9 0.95 mLeaf2 hideBushRoot segs:16
+		addEllipsoidP "hide_bush_r" [5.0, -0.5, 6.3] 4.5 1.0 0.9 0.95 mLeaf2 hideBushRoot segs:16
+		addEllipsoidP "hide_bush_top2" [2.8, 1.5, 12.0] 4.0 1.0 0.95 0.9 mLeaf2 hideBushRoot segs:16
+		addEllipsoidP "hide_bush_front" [-2.8, -2.2, 10.0] 4.2 1.0 0.85 0.9 mLeaf3 hideBushRoot segs:16
+		hideBushRoot.pos = [94, 10, 0]
 		note "trees and bushes created"
 
 		-- Hare: origin is ground center below the character
@@ -224,8 +234,8 @@
 		addSphereP "fox_head_nose" [-5.35, 0, -0.9] 0.55 mBlack foxHead segs:12
 		addSphereP "fox_head_eye_l" [-3.05, 1.35, 1.25] 0.45 mBlack foxHead segs:12
 		addSphereP "fox_head_eye_r" [-3.05, -1.35, 1.25] 0.45 mBlack foxHead segs:12
-		foxRoot.pos = [110, 8, 0]
-		foxHead.pos = [108.8, 8, 16.0]
+		foxRoot.pos = [94, 10, -6]
+		foxHead.pos = [92.8, 10, 10.0]
 		note "fox created"
 
 		-- Kolobok: dummy root + sphere + face, all local parts parented at origin
@@ -402,9 +412,9 @@
 		)
 		note "bear keys created"
 
-		-- Fox jumps into the road from the right just before Kolobok arrives
-		local foxFrames = #(0, 62, 67, 71, 74, 100)
-		local foxPos = #([110.0, 8.0, 0.0], [110.0, 8.0, 0.0], [99.0, 3.0, 9.0], [88.0, 1.0, 4.0], [82.0, 1.5, 0.0], [82.0, 1.5, 0.0])
+		-- Fox hides inside the big bush, then jumps out onto the road
+		local foxFrames = #(0, 60, 64, 68, 72, 100)
+		local foxPos = #([94.0, 10.0, -6.0], [94.0, 10.0, -6.0], [90.5, 6.5, 8.5], [85.0, 2.8, 7.0], [82.0, 1.5, 0.0], [82.0, 1.5, 0.0])
 		animate on (
 			for i = 1 to foxFrames.count do (
 				local f = foxFrames[i]
@@ -417,6 +427,47 @@
 			)
 		)
 		note "fox jump keys created"
+
+		-- Hiding bush squashes before the jump, bursts open and wobbles back
+		animate on (
+			at time 0 (
+				hideBushRoot.scale = [1, 1, 1]
+				hideBushRoot.pos = [94, 10, 0]
+			)
+			at time 58 (
+				hideBushRoot.scale = [1, 1, 1]
+				hideBushRoot.pos = [94, 10, 0]
+			)
+			at time 61 (
+				hideBushRoot.scale = [0.93, 0.93, 0.90]
+				hideBushRoot.pos = [94, 10, 0]
+			)
+			at time 64 (
+				hideBushRoot.scale = [1.16, 1.16, 1.12]
+				hideBushRoot.pos = [94, 10, 0]
+			)
+			at time 67 (
+				hideBushRoot.scale = [0.93, 0.93, 1.05]
+				hideBushRoot.pos = [94, 10, 0]
+			)
+			at time 70 (
+				hideBushRoot.scale = [1.07, 1.07, 0.97]
+				hideBushRoot.pos = [94, 10, 0]
+			)
+			at time 73 (
+				hideBushRoot.scale = [0.97, 0.97, 1.01]
+				hideBushRoot.pos = [94, 10, 0]
+			)
+			at time 77 (
+				hideBushRoot.scale = [1, 1, 1]
+				hideBushRoot.pos = [94, 10, 0]
+			)
+			at time 100 (
+				hideBushRoot.scale = [1, 1, 1]
+				hideBushRoot.pos = [94, 10, 0]
+			)
+		)
+		note "hiding bush keys created"
 
 		-- Fox lunges, bites, chews, gulps and licks its lips
 		animate on (
@@ -478,7 +529,7 @@
 		note "saved scene_kolobok.max (before render)"
 
 		-- Control renders
-		local renderFrames = #(0, 10, 22, 27, 34, 46, 51, 56, 64, 69, 73, 80, 82, 88, 94, 100)
+		local renderFrames = #(0, 10, 22, 27, 34, 46, 51, 56, 64, 67, 69, 73, 80, 82, 88, 100)
 		for fr = 1 to renderFrames.count do (
 			local rf = renderFrames[fr]
 			local fname = "frame_" + (formattedPrint rf format:"03d") + ".png"
