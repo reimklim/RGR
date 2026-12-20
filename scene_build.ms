@@ -100,9 +100,9 @@
 		local mGrass = makeMat "m_grass" (color 105 165 80)
 		local mPath  = makeMat "m_path" (color 215 190 140)
 		local mTrunk = makeMat "m_trunk" (color 115 75 45)
-		local mLeaf1 = makeMat "m_leaf1" (color 50 135 55)
-		local mLeaf2 = makeMat "m_leaf2" (color 80 165 60)
-		local mLeaf3 = makeMat "m_leaf3" (color 110 185 75)
+		local mLeaf1 = makeMat "m_leaf1" (color 65 150 65)
+		local mLeaf2 = makeMat "m_leaf2" (color 95 180 70)
+		local mLeaf3 = makeMat "m_leaf3" (color 130 205 85)
 		local mKol   = makeMat "m_kolobok" (color 250 205 45)
 		local mBlack = makeMat "m_black" (color 20 20 20)
 		local mRed   = makeMat "m_red" (color 190 55 50)
@@ -136,19 +136,19 @@
 		addSphere "tree1_tuft5" [-89, 25, 17.5] 4.4 mLeaf2 segs:16
 		addSphere "tree1_tuft6" [-78, 21, 16.5] 4.0 mLeaf3 segs:16
 
-		addConeRotY "tree2_trunk" [-10, 23, 0] 2.9 1.9 16.0 0 mTrunk
-		addSphere "tree2_crown1" [-10, 23, 23.0] 8.5 mLeaf2 segs:24
-		addSphere "tree2_tuft1" [-18, 23, 22.0] 4.8 mLeaf1 segs:16
-		addSphere "tree2_tuft2" [-2, 22, 21.5] 5.0 mLeaf1 segs:16
-		addSphere "tree2_tuft3" [-12, 21, 28.0] 4.0 mLeaf3 segs:16
-		addSphere "tree2_tuft4" [-6, 26, 28.0] 3.8 mLeaf3 segs:16
-		addSphere "tree2_tuft5" [-15, 27, 18.5] 4.4 mLeaf1 segs:16
-		addSphere "tree2_tuft6" [-4, 23, 17.5] 4.0 mLeaf3 segs:16
+		addConeRotY "tree2_trunk" [-30, 24, 0] 2.9 1.9 16.0 0 mTrunk
+		addSphere "tree2_crown1" [-30, 24, 23.0] 8.5 mLeaf2 segs:24
+		addSphere "tree2_tuft1" [-38, 24, 22.0] 4.8 mLeaf1 segs:16
+		addSphere "tree2_tuft2" [-22, 23, 21.5] 5.0 mLeaf1 segs:16
+		addSphere "tree2_tuft3" [-32, 22, 28.0] 4.0 mLeaf3 segs:16
+		addSphere "tree2_tuft4" [-26, 27, 28.0] 3.8 mLeaf3 segs:16
+		addSphere "tree2_tuft5" [-35, 28, 18.5] 4.4 mLeaf1 segs:16
+		addSphere "tree2_tuft6" [-24, 24, 17.5] 4.0 mLeaf3 segs:16
 
 		-- Small bushes on the far side
-		addEllipsoid "bush1" [-66, 16, 2.0] 3.2 1.5 1.0 0.65 mLeaf2 segs:14
-		addEllipsoid "bush2" [4, 17, 2.0] 3.2 1.5 1.0 0.65 mLeaf1 segs:14
-		addEllipsoid "bush3" [66, 16, 2.0] 3.2 1.5 1.0 0.65 mLeaf2 segs:14
+		addEllipsoid "bush1" [-70, 16, 2.0] 3.2 1.5 1.0 0.65 mLeaf2 segs:14
+		addEllipsoid "bush2" [20, 17, 2.0] 3.2 1.5 1.0 0.65 mLeaf1 segs:14
+		addEllipsoid "bush3" [64, 16, 2.0] 3.2 1.5 1.0 0.65 mLeaf2 segs:14
 		note "trees and bushes created"
 
 		-- Hare: origin is ground center below the character
@@ -166,7 +166,7 @@
 		addEllipsoidP "hare_arm_r" [4.6, -0.7, 8.6] 1.4 0.8 0.8 1.6 mWhite hareRoot segs:14
 		addEllipsoidP "hare_foot_l" [-2.4, -2.0, 1.5] 2.0 1.0 1.6 0.7 mWhite hareRoot segs:14
 		addEllipsoidP "hare_foot_r" [2.4, -2.0, 1.5] 2.0 1.0 1.6 0.7 mWhite hareRoot segs:14
-		hareRoot.pos = [-48, 11, 0]
+		hareRoot.pos = [-54, 11, 0]
 		note "hare created"
 
 		-- Wolf: origin is ground center below the character
@@ -185,7 +185,7 @@
 		addEllipsoidP "wolf_arm_r" [5.4, -0.5, 9.8] 1.3 0.8 0.8 1.6 mGray wolfRoot segs:14
 		addEllipsoidP "wolf_foot_l" [-2.4, -2.0, 1.4] 2.0 1.0 1.6 0.65 mGray wolfRoot segs:14
 		addEllipsoidP "wolf_foot_r" [2.4, -2.0, 1.4] 2.0 1.0 1.6 0.65 mGray wolfRoot segs:14
-		wolfRoot.pos = [18, 11, 0]
+		wolfRoot.pos = [-4, 11, 0]
 		note "wolf created"
 
 		-- Bear: origin is ground center below the character
@@ -204,28 +204,28 @@
 		addEllipsoidP "bear_arm_r" [7.3, -0.5, 11.0] 2.4 0.8 0.8 1.5 mBrown bearRoot segs:16
 		addEllipsoidP "bear_foot_l" [-3.7, -2.0, 1.6] 2.3 1.0 1.5 0.7 mBrown bearRoot segs:16
 		addEllipsoidP "bear_foot_r" [3.7, -2.0, 1.6] 2.3 1.0 1.5 0.7 mBrown bearRoot segs:16
-		bearRoot.pos = [48, 12, 0]
+		bearRoot.pos = [42, 12, 0]
 		note "bear created"
 
-		-- Fox: body root plus separate head dummy (head is animated for the nod)
+		-- Fox faces left (-X) from the start, toward the approaching Kolobok
 		local foxRoot = Dummy pos:[0,0,0] name:"fox_root"
 		addEllipsoidP "fox_body" [0, 0, 7.0] 4.4 0.9 0.85 1.5 mOrange foxRoot segs:20
-		addEllipsoidP "fox_chest" [0, -3.8, 9.4] 2.0 0.6 0.42 1.15 mWhite foxRoot segs:16
-		addConeRotYP "fox_tail" [2.5, 3.2, 4.8] 3.2 1.2 13.0 55 mOrange foxRoot
-		addEllipsoidP "fox_tail_tip" [13.1, 3.2, 12.2] 1.6 1.3 1.0 0.95 mWhite foxRoot segs:16
-		addEllipsoidP "fox_foot_l" [-2.1, -0.7, 1.2] 1.6 0.9 1.4 0.75 mOrange2 foxRoot segs:14
-		addEllipsoidP "fox_foot_r" [2.1, -0.7, 1.2] 1.6 0.9 1.4 0.75 mOrange2 foxRoot segs:14
+		addEllipsoidP "fox_chest" [-3.8, 0, 9.4] 2.0 0.42 0.6 1.15 mWhite foxRoot segs:16
+		addConeRotYP "fox_tail" [3.0, -1.2, 4.8] 3.2 1.2 13.0 55 mOrange foxRoot
+		addEllipsoidP "fox_tail_tip" [13.4, -1.2, 12.1] 1.6 1.3 1.0 0.95 mWhite foxRoot segs:16
+		addEllipsoidP "fox_foot_l" [-0.7, 2.1, 1.2] 1.6 1.4 0.9 0.75 mOrange2 foxRoot segs:14
+		addEllipsoidP "fox_foot_r" [-0.7, -2.1, 1.2] 1.6 1.4 0.9 0.75 mOrange2 foxRoot segs:14
 
 		local foxHead = Dummy pos:[0,0,0] name:"fox_head_root"
 		addSphereP "fox_head_main" [0, 0, 0] 3.7 mOrange foxHead segs:20
-		addConeRotYP "fox_head_ear_l" [-2.1, 0, 3.2] 1.5 0.0 4.2 -8 mOrange foxHead
-		addConeRotYP "fox_head_ear_r" [2.1, 0, 3.2] 1.5 0.0 4.2 8 mOrange foxHead
-		addEllipsoidP "fox_head_snout" [0, -3.3, -0.9] 1.5 1.0 1.3 0.7 mWhite foxHead segs:16
-		addSphereP "fox_head_nose" [0, -5.35, -0.9] 0.55 mBlack foxHead segs:12
-		addSphereP "fox_head_eye_l" [-1.35, -3.05, 1.25] 0.45 mBlack foxHead segs:12
-		addSphereP "fox_head_eye_r" [1.35, -3.05, 1.25] 0.45 mBlack foxHead segs:12
+		addConeRotYP "fox_head_ear_l" [-0.4, 1.6, 3.2] 1.5 0.0 4.2 0 mOrange foxHead
+		addConeRotYP "fox_head_ear_r" [1.0, -1.6, 3.2] 1.5 0.0 4.2 0 mOrange foxHead
+		addEllipsoidP "fox_head_snout" [-3.3, 0, -0.9] 1.5 1.3 1.0 0.7 mWhite foxHead segs:16
+		addSphereP "fox_head_nose" [-5.35, 0, -0.9] 0.55 mBlack foxHead segs:12
+		addSphereP "fox_head_eye_l" [-3.05, 1.35, 1.25] 0.45 mBlack foxHead segs:12
+		addSphereP "fox_head_eye_r" [-3.05, -1.35, 1.25] 0.45 mBlack foxHead segs:12
 		foxRoot.pos = [110, 8, 0]
-		foxHead.pos = [110, 6.8, 16.0]
+		foxHead.pos = [108.8, 8, 16.0]
 		note "fox created"
 
 		-- Kolobok: dummy root + sphere + face, all local parts parented at origin
@@ -252,8 +252,8 @@
 		note "camera and lights created"
 
 		-- Kolobok roll: one key per frame 0..80 so rolling stays continuous
-		local kFrames = #(0, 9, 24, 35, 50, 68, 80)
-		local kX = #(-108.0, -84.0, -48.0, -12.0, 18.0, 48.0, 74.0)
+		local kFrames = #(0, 10, 22, 34, 46, 64, 80)
+		local kX = #(-108.0, -84.0, -54.0, -26.0, -4.0, 42.0, 74.0)
 		local xStart = -108.0
 		local xEnd = 74.0
 		local totalAngle = 1800.0
@@ -307,31 +307,31 @@
 		animate on (
 			at time 0 (
 				hareRoot.rotation = eulerAngles 0 0 0
-				hareRoot.pos = [-48, 11, 0]
+				hareRoot.pos = [-54, 11, 0]
 			)
-			at time 24 (
+			at time 22 (
 				hareRoot.rotation = eulerAngles 0 0 0
-				hareRoot.pos = [-48, 11, 0]
+				hareRoot.pos = [-54, 11, 0]
 			)
-			at time 28 (
+			at time 26 (
 				hareRoot.rotation = eulerAngles 0 0 -45
-				hareRoot.pos = [-46, 5.0, 5.0]
+				hareRoot.pos = [-52, 5.0, 5.0]
 			)
-			at time 32 (
+			at time 30 (
 				hareRoot.rotation = eulerAngles 0 0 -90
-				hareRoot.pos = [-44, 2.0, 0]
+				hareRoot.pos = [-50, 2.0, 0]
 			)
-			at time 35 (
+			at time 33 (
 				hareRoot.rotation = eulerAngles 0 0 -90
-				hareRoot.pos = [-44, 2.0, 1.2]
+				hareRoot.pos = [-50, 2.0, 1.2]
 			)
-			at time 38 (
+			at time 36 (
 				hareRoot.rotation = eulerAngles 0 0 -90
-				hareRoot.pos = [-44, 2.0, 0]
+				hareRoot.pos = [-50, 2.0, 0]
 			)
 			at time 100 (
 				hareRoot.rotation = eulerAngles 0 0 -90
-				hareRoot.pos = [-44, 2.0, 0]
+				hareRoot.pos = [-50, 2.0, 0]
 			)
 		)
 		note "hare keys created"
@@ -340,31 +340,31 @@
 		animate on (
 			at time 0 (
 				wolfRoot.rotation = eulerAngles 0 0 0
-				wolfRoot.pos = [18, 11, 0]
+				wolfRoot.pos = [-4, 11, 0]
 			)
-			at time 50 (
+			at time 46 (
 				wolfRoot.rotation = eulerAngles 0 0 0
-				wolfRoot.pos = [18, 11, 0]
+				wolfRoot.pos = [-4, 11, 0]
 			)
-			at time 55 (
+			at time 51 (
 				wolfRoot.rotation = eulerAngles 0 0 -45
-				wolfRoot.pos = [19.5, 5.0, 5.5]
+				wolfRoot.pos = [-2.5, 5.0, 5.5]
 			)
-			at time 60 (
+			at time 56 (
 				wolfRoot.rotation = eulerAngles 0 0 -90
-				wolfRoot.pos = [21, 2.5, 0]
+				wolfRoot.pos = [0, 2.5, 0]
 			)
-			at time 63 (
+			at time 59 (
 				wolfRoot.rotation = eulerAngles 0 0 -90
-				wolfRoot.pos = [21, 2.5, 1.3]
+				wolfRoot.pos = [0, 2.5, 1.3]
 			)
-			at time 66 (
+			at time 62 (
 				wolfRoot.rotation = eulerAngles 0 0 -90
-				wolfRoot.pos = [21, 2.5, 0]
+				wolfRoot.pos = [0, 2.5, 0]
 			)
 			at time 100 (
 				wolfRoot.rotation = eulerAngles 0 0 -90
-				wolfRoot.pos = [21, 2.5, 0]
+				wolfRoot.pos = [0, 2.5, 0]
 			)
 		)
 		note "wolf keys created"
@@ -373,31 +373,31 @@
 		animate on (
 			at time 0 (
 				bearRoot.rotation = eulerAngles 0 0 0
-				bearRoot.pos = [48, 12, 0]
+				bearRoot.pos = [42, 12, 0]
 			)
-			at time 68 (
+			at time 64 (
 				bearRoot.rotation = eulerAngles 0 0 0
-				bearRoot.pos = [48, 12, 0]
+				bearRoot.pos = [42, 12, 0]
 			)
-			at time 73 (
+			at time 69 (
 				bearRoot.rotation = eulerAngles 0 0 -45
-				bearRoot.pos = [49.5, 6.5, 4.8]
+				bearRoot.pos = [43.5, 6.5, 4.8]
 			)
-			at time 78 (
+			at time 74 (
 				bearRoot.rotation = eulerAngles 0 0 -90
-				bearRoot.pos = [51, 4, 0]
+				bearRoot.pos = [45, 4, 0]
 			)
-			at time 81 (
+			at time 77 (
 				bearRoot.rotation = eulerAngles 0 0 -90
-				bearRoot.pos = [51, 4, 1.2]
+				bearRoot.pos = [45, 4, 1.2]
 			)
-			at time 84 (
+			at time 80 (
 				bearRoot.rotation = eulerAngles 0 0 -90
-				bearRoot.pos = [51, 4, 0]
+				bearRoot.pos = [45, 4, 0]
 			)
 			at time 100 (
 				bearRoot.rotation = eulerAngles 0 0 -90
-				bearRoot.pos = [51, 4, 0]
+				bearRoot.pos = [45, 4, 0]
 			)
 		)
 		note "bear keys created"
@@ -412,7 +412,7 @@
 				at time f (
 					foxRoot.pos = p
 					foxHead.rotation = eulerAngles 0 0 0
-					foxHead.pos = p + [0.0, -1.2, 16.0]
+					foxHead.pos = p + [-1.2, 0.0, 16.0]
 				)
 			)
 		)
@@ -422,45 +422,45 @@
 		animate on (
 			at time 76 (
 				foxHead.rotation = eulerAngles 0 0 0
-				foxHead.pos = [82, 0.3, 16.0]
+				foxHead.pos = [80.8, 1.5, 16.0]
 				foxRoot.scale = [1, 1, 1]
 				foxRoot.pos = [82, 1.5, 0]
 			)
 			at time 79 (
-				foxHead.rotation = eulerAngles 8 -5 0
-				foxHead.pos = [82, 0.1, 15.8]
+				foxHead.rotation = eulerAngles 0 8 0
+				foxHead.pos = [80.4, 1.5, 15.7]
 			)
 			at time 82 (
-				foxHead.rotation = eulerAngles 34 -20 0
-				foxHead.pos = [80.0, -1.2, 13.5]
+				foxHead.rotation = eulerAngles 0 36 0
+				foxHead.pos = [78.4, 1.3, 13.6]
 			)
 			at time 85 (
-				foxHead.rotation = eulerAngles 14 -4 0
-				foxHead.pos = [82, 0.0, 15.3]
+				foxHead.rotation = eulerAngles 0 16 0
+				foxHead.pos = [80.4, 1.4, 15.2]
 			)
 			at time 88 (
-				foxHead.rotation = eulerAngles 10 12 8
-				foxHead.pos = [82, 0.1, 15.7]
+				foxHead.rotation = eulerAngles 0 12 8
+				foxHead.pos = [80.8, 1.5, 15.7]
 			)
 			at time 91 (
-				foxHead.rotation = eulerAngles 10 -12 -8
-				foxHead.pos = [82, 0.1, 15.7]
+				foxHead.rotation = eulerAngles 0 12 -8
+				foxHead.pos = [80.8, 1.5, 15.7]
 			)
 			at time 94 (
-				foxHead.rotation = eulerAngles -6 0 0
-				foxHead.pos = [82, 0.3, 16.3]
+				foxHead.rotation = eulerAngles 0 -8 0
+				foxHead.pos = [80.8, 1.5, 16.4]
 				foxRoot.scale = [1.14, 1.14, 0.9]
 				foxRoot.pos = [82, 1.5, 0]
 			)
 			at time 97 (
-				foxHead.rotation = eulerAngles 4 8 10
-				foxHead.pos = [82, 0.3, 16.0]
+				foxHead.rotation = eulerAngles 0 5 10
+				foxHead.pos = [80.8, 1.5, 16.0]
 				foxRoot.scale = [1, 1, 1]
 				foxRoot.pos = [82, 1.5, 0]
 			)
 			at time 100 (
 				foxHead.rotation = eulerAngles 0 0 0
-				foxHead.pos = [82, 0.3, 16.0]
+				foxHead.pos = [80.8, 1.5, 16.0]
 				foxRoot.scale = [1, 1, 1]
 				foxRoot.pos = [82, 1.5, 0]
 			)
@@ -478,7 +478,7 @@
 		note "saved scene_kolobok.max (before render)"
 
 		-- Control renders
-		local renderFrames = #(0, 9, 24, 30, 35, 50, 55, 62, 68, 73, 80, 84, 88, 94, 100)
+		local renderFrames = #(0, 10, 22, 27, 34, 46, 51, 56, 64, 69, 73, 80, 82, 88, 94, 100)
 		for fr = 1 to renderFrames.count do (
 			local rf = renderFrames[fr]
 			local fname = "frame_" + (formattedPrint rf format:"03d") + ".png"
