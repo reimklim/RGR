@@ -1,0 +1,29 @@
+=== start #(2026, 12, 0, 20, 19, 11, 57, 100)
+out dir: C:\Users\Ольга\Desktop\графика и анимация\оля\RGR\
+scene reset
+materials created
+ground and path created
+trees and bushes created
+hare created
+wolf created
+bear created
+fox created
+kolobok created
+camera and lights created
+roll and camera keys created
+kolobok scale keys created
+fox head keys created
+saved scene_kolobok.max (before render)
+rendered frame_000.png
+rendered frame_012.png
+rendered frame_022.png
+rendered frame_030.png
+rendered frame_042.png
+rendered frame_058.png
+rendered frame_072.png
+rendered frame_082.png
+rendered frame_086.png
+rendered frame_100.png
+saved scene_kolobok.max (after render)
+DONE
+ok=true
