@@ -249,11 +249,7 @@
 		kolRoot.pos = [-108, 0, 6.35]
 		note "kolobok created"
 
-		-- Camera and lights
-		local camTarget = TargetObject pos:[-100, 0, 12]
-		local camMain = TargetCamera pos:[-120, -105, 55] target:camTarget
-		camMain.fov = 45
-		viewport.setCamera camMain
+		-- Lights (no camera object in the saved scene)
 		local keyLight = OmniLight pos:[-60, -120, 170]
 		keyLight.multiplier = 0.75
 		keyLight.castShadows = false
@@ -285,12 +281,10 @@
 				at time fr (
 					kolRoot.rotation = eulerAngles 0 (-ang) 0
 					kolRoot.pos = [x, 0, 6.35]
-					camMain.pos = [x - 12.0, -105.0, 55.0]
-					camTarget.pos = [x + 8.0, 0.0, 12.0]
 				)
 			)
 		)
-		note "roll and camera keys created"
+		note "roll keys created"
 
 		-- Kolobok disappears inside the fox (frames 80..88)
 		animate on (
@@ -532,14 +526,20 @@
 		saveMaxFile (outDir + "scene_kolobok.max")
 		note "saved scene_kolobok.max (before render)"
 
-		-- Control renders
+		-- Control renders from a temporary static overview camera (not saved in the scene)
+		local tmpTarget = TargetObject pos:[-6, 10, 9]
+		local tmpCam = TargetCamera pos:[-6, -260, 145] target:tmpTarget
+		tmpCam.fov = 45
 		local renderFrames = #(0, 10, 22, 27, 34, 46, 51, 56, 64, 67, 69, 73, 80, 82, 88, 100)
 		for fr = 1 to renderFrames.count do (
 			local rf = renderFrames[fr]
 			local fname = "frame_" + (formattedPrint rf format:"03d") + ".png"
-			render camera:camMain frame:rf outputfile:(outDir + fname) outputwidth:960 outputheight:540 vfb:off
+			render camera:tmpCam frame:rf outputfile:(outDir + fname) outputwidth:960 outputheight:540 vfb:off
 			note ("rendered " + fname)
 		)
+		delete tmpCam
+		delete tmpTarget
+		note "temporary render camera removed"
 
 		saveMaxFile (outDir + "scene_kolobok.max")
 		note "saved scene_kolobok.max (after render)"
