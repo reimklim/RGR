@@ -1,4 +1,4 @@
-=== start #(2026, 12, 0, 20, 19, 36, 16, 540)
+=== start #(2026, 12, 0, 20, 19, 45, 30, 389)
 out dir: C:\Users\Ольга\Desktop\графика и анимация\оля\RGR\
 scene reset
 materials created
@@ -16,23 +16,25 @@ hare keys created
 wolf keys created
 bear keys created
 fox jump keys created
+hiding bush keys created
 fox head keys created
-removed old frames: 12
+removed old frames: 15
 saved scene_kolobok.max (before render)
 rendered frame_000.png
-rendered frame_009.png
-rendered frame_024.png
-rendered frame_030.png
-rendered frame_035.png
-rendered frame_050.png
-rendered frame_055.png
-rendered frame_062.png
-rendered frame_068.png
+rendered frame_010.png
+rendered frame_022.png
+rendered frame_027.png
+rendered frame_034.png
+rendered frame_046.png
+rendered frame_051.png
+rendered frame_056.png
+rendered frame_064.png
+rendered frame_067.png
+rendered frame_069.png
 rendered frame_073.png
 rendered frame_080.png
-rendered frame_084.png
+rendered frame_082.png
 rendered frame_088.png
-rendered frame_094.png
 rendered frame_100.png
 saved scene_kolobok.max (after render)
 DONE
