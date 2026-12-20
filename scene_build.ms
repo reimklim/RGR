@@ -94,7 +94,7 @@
 
 		animationRange = interval 0 100
 		backgroundColor = color 175 215 245
-		ambientColor = color 95 95 105
+		ambientColor = color 105 105 115
 
 		-- Materials (StandardMaterial only, flat colors, no textures)
 		local mGrass = makeMat "m_grass" (color 105 165 80)
@@ -253,12 +253,16 @@
 		local camTarget = TargetObject pos:[-100, 0, 12]
 		local camMain = TargetCamera pos:[-120, -105, 55] target:camTarget
 		camMain.fov = 45
-		local sunTarget = TargetObject pos:[0, 0, 10]
-		local sun = TargetDirectionalLight pos:[-80, -130, 170] target:sunTarget
-		sun.multiplier = 0.95
-		local fillTarget = TargetObject pos:[40, 0, 10]
-		local fill = TargetDirectionalLight pos:[140, -90, 95] target:fillTarget
-		fill.multiplier = 0.45
+		viewport.setCamera camMain
+		local keyLight = OmniLight pos:[-60, -120, 170]
+		keyLight.multiplier = 0.75
+		keyLight.castShadows = false
+		local fillLight = OmniLight pos:[100, -110, 140]
+		fillLight.multiplier = 0.55
+		fillLight.castShadows = false
+		local backLight = OmniLight pos:[10, 80, 160]
+		backLight.multiplier = 0.35
+		backLight.castShadows = false
 		note "camera and lights created"
 
 		-- Kolobok roll: one key per frame 0..80 so rolling stays continuous
