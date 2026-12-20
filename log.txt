@@ -1,4 +1,4 @@
-=== start #(2026, 12, 0, 20, 19, 57, 50, 224)
+=== start #(2026, 12, 0, 20, 23, 55, 34, 771)
 out dir: C:\Users\Ольга\Desktop\графика и анимация\оля\RGR\
 scene reset
 materials created
@@ -36,5 +36,7 @@ rendered frame_080.png
 rendered frame_082.png
 rendered frame_088.png
 rendered frame_100.png
-ERROR: -- Runtime error: Attempt to access deleted scene object
-ok=false
+temporary render camera removed
+saved scene_kolobok.max (after render)
+DONE
+ok=true
