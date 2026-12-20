@@ -116,7 +116,11 @@
 		local mPink  = makeMat "m_pink" (color 245 165 170)
 		note "materials created"
 
-		-- Ground and path
+		-- Ground and path (fully matte, no moving specular spot)
+		mGrass.specularLevel = 0
+		mGrass.glossiness = 0
+		mPath.specularLevel = 0
+		mPath.glossiness = 0
 		local ground = Plane name:"ground" width:420 length:320 pos:[0,0,0]
 		ground.material = mGrass
 		local pathStrip = addBox "path" [0, 0, 0.05] 330 14 0.3 mPath
@@ -265,7 +269,7 @@
 				)
 				local ang = ((x - xStart) / (xEnd - xStart)) * totalAngle
 				at time fr (
-					kolRoot.rotation = eulerAngles 0 ang 0
+					kolRoot.rotation = eulerAngles 0 (-ang) 0
 					kolRoot.pos = [x, 0, 6.35]
 					camMain.pos = [x - 12.0, -105.0, 55.0]
 					camTarget.pos = [x + 8.0, 0.0, 12.0]
@@ -280,6 +284,18 @@
 				kolRoot.scale = [1, 1, 1]
 				kolRoot.pos = [74, 0, 6.35]
 			)
+			at time 82 (
+				kolRoot.scale = [0.85, 0.85, 0.85]
+				kolRoot.pos = [74, 0, 6.35]
+			)
+			at time 84 (
+				kolRoot.scale = [0.55, 0.55, 0.55]
+				kolRoot.pos = [74, 0, 6.35]
+			)
+			at time 86 (
+				kolRoot.scale = [0.2, 0.2, 0.2]
+				kolRoot.pos = [74, 0, 6.35]
+			)
 			at time 88 (
 				kolRoot.scale = [0.001, 0.001, 0.001]
 				kolRoot.pos = [74, 0, 6.35]
@@ -287,32 +303,40 @@
 		)
 		note "kolobok scale keys created"
 
-		-- Hare steps onto the road after Kolobok passes and looks after him
+		-- Hare jumps onto the road after Kolobok passes and looks after him
 		animate on (
 			at time 0 (
 				hareRoot.rotation = eulerAngles 0 0 0
 				hareRoot.pos = [-48, 11, 0]
 			)
-			at time 22 (
+			at time 24 (
 				hareRoot.rotation = eulerAngles 0 0 0
 				hareRoot.pos = [-48, 11, 0]
 			)
 			at time 28 (
-				hareRoot.rotation = eulerAngles 0 0 45
-				hareRoot.pos = [-46, 5.5, 1.8]
+				hareRoot.rotation = eulerAngles 0 0 -45
+				hareRoot.pos = [-46, 5.0, 5.0]
 			)
-			at time 33 (
-				hareRoot.rotation = eulerAngles 0 0 90
+			at time 32 (
+				hareRoot.rotation = eulerAngles 0 0 -90
+				hareRoot.pos = [-44, 2.0, 0]
+			)
+			at time 35 (
+				hareRoot.rotation = eulerAngles 0 0 -90
+				hareRoot.pos = [-44, 2.0, 1.2]
+			)
+			at time 38 (
+				hareRoot.rotation = eulerAngles 0 0 -90
 				hareRoot.pos = [-44, 2.0, 0]
 			)
 			at time 100 (
-				hareRoot.rotation = eulerAngles 0 0 90
+				hareRoot.rotation = eulerAngles 0 0 -90
 				hareRoot.pos = [-44, 2.0, 0]
 			)
 		)
 		note "hare keys created"
 
-		-- Wolf steps onto the road after Kolobok passes and looks after him
+		-- Wolf jumps onto the road after Kolobok passes and looks after him
 		animate on (
 			at time 0 (
 				wolfRoot.rotation = eulerAngles 0 0 0
@@ -322,22 +346,30 @@
 				wolfRoot.rotation = eulerAngles 0 0 0
 				wolfRoot.pos = [18, 11, 0]
 			)
-			at time 56 (
-				wolfRoot.rotation = eulerAngles 0 0 45
-				wolfRoot.pos = [19.5, 6.5, 2.0]
+			at time 55 (
+				wolfRoot.rotation = eulerAngles 0 0 -45
+				wolfRoot.pos = [19.5, 5.0, 5.5]
 			)
-			at time 61 (
-				wolfRoot.rotation = eulerAngles 0 0 90
+			at time 60 (
+				wolfRoot.rotation = eulerAngles 0 0 -90
+				wolfRoot.pos = [21, 2.5, 0]
+			)
+			at time 63 (
+				wolfRoot.rotation = eulerAngles 0 0 -90
+				wolfRoot.pos = [21, 2.5, 1.3]
+			)
+			at time 66 (
+				wolfRoot.rotation = eulerAngles 0 0 -90
 				wolfRoot.pos = [21, 2.5, 0]
 			)
 			at time 100 (
-				wolfRoot.rotation = eulerAngles 0 0 90
+				wolfRoot.rotation = eulerAngles 0 0 -90
 				wolfRoot.pos = [21, 2.5, 0]
 			)
 		)
 		note "wolf keys created"
 
-		-- Bear steps onto the road after Kolobok passes and looks after him
+		-- Bear jumps onto the road after Kolobok passes and looks after him
 		animate on (
 			at time 0 (
 				bearRoot.rotation = eulerAngles 0 0 0
@@ -347,16 +379,24 @@
 				bearRoot.rotation = eulerAngles 0 0 0
 				bearRoot.pos = [48, 12, 0]
 			)
-			at time 74 (
-				bearRoot.rotation = eulerAngles 0 0 45
-				bearRoot.pos = [49.5, 8, 1.8]
+			at time 73 (
+				bearRoot.rotation = eulerAngles 0 0 -45
+				bearRoot.pos = [49.5, 6.5, 4.8]
 			)
-			at time 80 (
-				bearRoot.rotation = eulerAngles 0 0 90
+			at time 78 (
+				bearRoot.rotation = eulerAngles 0 0 -90
+				bearRoot.pos = [51, 4, 0]
+			)
+			at time 81 (
+				bearRoot.rotation = eulerAngles 0 0 -90
+				bearRoot.pos = [51, 4, 1.2]
+			)
+			at time 84 (
+				bearRoot.rotation = eulerAngles 0 0 -90
 				bearRoot.pos = [51, 4, 0]
 			)
 			at time 100 (
-				bearRoot.rotation = eulerAngles 0 0 90
+				bearRoot.rotation = eulerAngles 0 0 -90
 				bearRoot.pos = [51, 4, 0]
 			)
 		)
@@ -378,19 +418,51 @@
 		)
 		note "fox jump keys created"
 
-		-- Fox head nod toward Kolobok (frames 76..84..94)
+		-- Fox lunges, bites, chews, gulps and licks its lips
 		animate on (
 			at time 76 (
 				foxHead.rotation = eulerAngles 0 0 0
 				foxHead.pos = [82, 0.3, 16.0]
+				foxRoot.scale = [1, 1, 1]
+				foxRoot.pos = [82, 1.5, 0]
 			)
-			at time 84 (
-				foxHead.rotation = eulerAngles 26 -12 0
-				foxHead.pos = [82, 0.3, 16.0]
+			at time 79 (
+				foxHead.rotation = eulerAngles 8 -5 0
+				foxHead.pos = [82, 0.1, 15.8]
+			)
+			at time 82 (
+				foxHead.rotation = eulerAngles 34 -20 0
+				foxHead.pos = [80.0, -1.2, 13.5]
+			)
+			at time 85 (
+				foxHead.rotation = eulerAngles 14 -4 0
+				foxHead.pos = [82, 0.0, 15.3]
+			)
+			at time 88 (
+				foxHead.rotation = eulerAngles 10 12 8
+				foxHead.pos = [82, 0.1, 15.7]
+			)
+			at time 91 (
+				foxHead.rotation = eulerAngles 10 -12 -8
+				foxHead.pos = [82, 0.1, 15.7]
 			)
 			at time 94 (
+				foxHead.rotation = eulerAngles -6 0 0
+				foxHead.pos = [82, 0.3, 16.3]
+				foxRoot.scale = [1.14, 1.14, 0.9]
+				foxRoot.pos = [82, 1.5, 0]
+			)
+			at time 97 (
+				foxHead.rotation = eulerAngles 4 8 10
+				foxHead.pos = [82, 0.3, 16.0]
+				foxRoot.scale = [1, 1, 1]
+				foxRoot.pos = [82, 1.5, 0]
+			)
+			at time 100 (
 				foxHead.rotation = eulerAngles 0 0 0
 				foxHead.pos = [82, 0.3, 16.0]
+				foxRoot.scale = [1, 1, 1]
+				foxRoot.pos = [82, 1.5, 0]
 			)
 		)
 		animationRange = interval 0 100
@@ -406,7 +478,7 @@
 		note "saved scene_kolobok.max (before render)"
 
 		-- Control renders
-		local renderFrames = #(0, 9, 24, 30, 35, 50, 60, 68, 73, 80, 84, 100)
+		local renderFrames = #(0, 9, 24, 30, 35, 50, 55, 62, 68, 73, 80, 84, 88, 94, 100)
 		for fr = 1 to renderFrames.count do (
 			local rf = renderFrames[fr]
 			local fname = "frame_" + (formattedPrint rf format:"03d") + ".png"
