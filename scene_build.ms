@@ -413,12 +413,16 @@
 		-- Fox hides inside the big bush, then jumps out onto the road
 		local foxFrames = #(0, 60, 64, 68, 72, 100)
 		local foxPos = #([94.0, 10.0, -6.0], [94.0, 10.0, -6.0], [90.5, 6.5, 8.5], [85.0, 2.8, 7.0], [82.0, 1.5, 0.0], [82.0, 1.5, 0.0])
+		local foxScales = #(0.01, 0.01, 1.0, 1.0, 1.0, 1.0)
 		animate on (
 			for i = 1 to foxFrames.count do (
 				local f = foxFrames[i]
 				local p = foxPos[i]
+				local sc = foxScales[i]
 				at time f (
+					foxRoot.scale = [sc, sc, sc]
 					foxRoot.pos = p
+					foxHead.scale = [sc, sc, sc]
 					foxHead.rotation = eulerAngles 0 0 0
 					foxHead.pos = p + [-1.2, 0.0, 16.0]
 				)
@@ -538,7 +542,7 @@
 			note ("rendered " + fname)
 		)
 		delete tmpCam
-		delete tmpTarget
+		try (delete tmpTarget) catch ()
 		note "temporary render camera removed"
 
 		saveMaxFile (outDir + "scene_kolobok.max")
