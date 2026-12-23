@@ -14,13 +14,12 @@
 
 		fn nightMat nm col = (
 			local m = StandardMaterial name:nm
-			m.diffuse = color 0 0 0
-			m.ambient = color 0 0 0
+			m.diffuse = col
+			m.ambient = col
 			m.specularLevel = 0
 			m.glossiness = 0
-			m.useSelfIllumColor = true
-			m.selfIllumAmount = 100
-			m.selfIllumination = col
+			m.useSelfIllumColor = false
+			m.selfIllumination = 100.0
 			m
 		)
 
