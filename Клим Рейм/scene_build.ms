@@ -180,10 +180,10 @@
 			addSphere ("star_" + (i as string)) starPos[i] 1.1 mStar segs:8
 		)
 
-		-- Small grass tufts
-		addConeRotY "grass_l_1" [-24.5, -2.2, 0] 0.55 0.0 5.0 0 mGrass
-		addConeRotY "grass_l_2" [-25.3, -2.8, 0] 0.50 0.0 4.5 0 mGrass
-		addConeRotY "grass_l_3" [-23.7, -2.7, 0] 0.50 0.0 5.4 0 mGrass
+		-- Small grass tufts (left tuft is under the cow's muzzle when it grazes)
+		addConeRotY "grass_l_1" [-14.4, -1.8, 0] 0.55 0.0 5.0 0 mGrass
+		addConeRotY "grass_l_2" [-15.1, -2.4, 0] 0.50 0.0 4.5 0 mGrass
+		addConeRotY "grass_l_3" [-13.6, -2.3, 0] 0.50 0.0 5.4 0 mGrass
 		addConeRotY "grass_r_1" [32.5, 5.2, 0] 0.55 0.0 4.8 0 mGrass
 		addConeRotY "grass_r_2" [33.3, 4.6, 0] 0.50 0.0 4.3 0 mGrass
 		addConeRotY "grass_r_3" [31.7, 4.6, 0] 0.50 0.0 5.1 0 mGrass
@@ -211,15 +211,19 @@
 		addConeRotYP "cow_tail" [8.4, 0.6, 10.2] 0.9 0.35 8.0 130 mCowBody cowRoot
 		addEllipsoidP "cow_tail_tip" [14.5, 0.6, 5.0] 1.1 0.85 0.8 1.4 mCowSpot cowRoot segs:14
 
-		-- Head and neck are rigidly parented to cowRoot, so the head cannot detach
-		addEllipsoidP "cow_neck" [-9.0, 0, 11.2] 2.8 1.1 0.85 1.2 mCowBody cowRoot segs:16
-		addEllipsoidP "cow_head" [-12.6, 0, 11.8] 4.2 1.0 0.85 1.05 mCowBody cowRoot segs:20
-		addEllipsoidP "cow_muzzle" [-16.4, -0.5, 10.4] 2.1 1.1 0.9 0.75 mCowPink cowRoot segs:16
-		addSphereP "cow_nostril_l" [-18.1, -1.45, 10.5] 0.38 mEye cowRoot segs:10
-		addSphereP "cow_nostril_r" [-18.1, -0.55, 10.5] 0.38 mEye cowRoot segs:10
-		addSphereP "cow_eye" [-13.0, -3.45, 12.6] 0.55 mEye cowRoot segs:12
-		addEllipsoidP "cow_ear" [-11.8, -2.4, 15.0] 1.4 0.9 0.55 1.2 mCowBody cowRoot segs:14
-		addConeRotYP "cow_horn" [-12.6, -1.2, 15.4] 0.6 0.0 2.4 0 mHorn cowRoot
+		-- Head and neck are rigidly parented to cowRoot; grazing is baked per frame
+		local cowNeck    = addEllipsoidP "cow_neck" [-9.0, 0, 11.2] 2.8 1.1 0.85 1.2 mCowBody cowRoot segs:16
+		local cowHead    = addEllipsoidP "cow_head" [-12.6, 0, 11.8] 4.2 1.0 0.85 1.05 mCowBody cowRoot segs:20
+		local cowMuzzle  = addEllipsoidP "cow_muzzle" [-16.4, -0.5, 10.4] 2.1 1.1 0.9 0.75 mCowPink cowRoot segs:16
+		local cowNostrilL = addSphereP "cow_nostril_l" [-18.1, -1.45, 10.5] 0.38 mEye cowRoot segs:10
+		local cowNostrilR = addSphereP "cow_nostril_r" [-18.1, -0.55, 10.5] 0.38 mEye cowRoot segs:10
+		local cowEye     = addSphereP "cow_eye" [-13.0, -3.45, 12.6] 0.55 mEye cowRoot segs:12
+		local cowEar     = addEllipsoidP "cow_ear" [-11.8, -2.4, 15.0] 1.4 0.9 0.55 1.2 mCowBody cowRoot segs:14
+		local cowHorn    = addConeRotYP "cow_horn" [-12.6, -1.2, 15.4] 0.6 0.0 2.4 0 mHorn cowRoot
+		local headParts = #(cowNeck, cowHead, cowMuzzle, cowNostrilL, cowNostrilR, cowEye, cowEar, cowHorn)
+		local headBasePos = #()
+		for hp in headParts do append headBasePos hp.pos
+		local headPivot = [-7.5, 0, 11.5]
 		note "cow created"
 
 		-- UFO: root at saucer center, parts local
@@ -261,8 +265,24 @@
 		local beamFrames = #(0, 24, 36, 76, 82, 100)
 		local beamVals   = #(0.001, 0.001, 1.0, 1.0, 0.001, 0.001)
 
+		-- Identical grazing animation: frames 0..20 and 90..110
+		local dipFrames = #(0, 2, 10, 13, 20)
+		local dipVals   = #(0.0, 0.0, -40.0, -40.0, 0.0)
+
+		fn dipAngle fr = (
+			local res = 0.0
+			if fr <= 20 then (
+				res = sampleKeys dipFrames dipVals fr
+			) else (
+				if fr >= 90 and fr <= 110 then (
+					res = sampleKeys dipFrames dipVals (fr - 90)
+				)
+			)
+			res
+		)
+
 		animate on (
-			for fr = 0 to 100 do (
+			for fr = 0 to 110 do (
 				local ux = sampleKeys ufoXFrames ufoXVals fr
 				local uz = sampleKeys ufoZFrames ufoZVals fr
 				local ur = sampleKeys ufoRotFrames ufoRotVals fr
@@ -276,9 +296,26 @@
 					cowRoot.rotation = eulerAngles 0 cr 0
 					beam.scale = [1, 1, bs]
 				)
+				if fr <= 20 or (fr >= 90 and fr <= 110) then (
+					local th = dipAngle fr
+					local ca = cos th
+					local sa = sin th
+					at time fr (
+						for hi = 1 to headParts.count do (
+							local hp = headParts[hi]
+							local bp = headBasePos[hi]
+							local dx = bp.x - headPivot.x
+							local dz = bp.z - headPivot.z
+							local nx = headPivot.x + dx * ca + dz * sa
+							local nz = headPivot.z - dx * sa + dz * ca
+							hp.rotation = eulerAngles 0 th 0
+							hp.pos = [nx, bp.y, nz]
+						)
+					)
+				)
 			)
 		)
-		animationRange = interval 0 100
+		animationRange = interval 0 110
 		note "animation keys created"
 
 		-- Remove stale control frames from previous runs
@@ -294,7 +331,7 @@
 		local tmpTarget = TargetObject pos:[0, 5, 25]
 		local tmpCam = TargetCamera pos:[0, -265, 112] target:tmpTarget
 		tmpCam.fov = 45
-		local renderFrames = #(0, 8, 16, 28, 36, 44, 54, 64, 70, 78, 84, 90, 100)
+		local renderFrames = #(0, 10, 13, 20, 28, 36, 44, 54, 64, 70, 78, 84, 90, 100, 110)
 		for i = 1 to renderFrames.count do (
 			local rf = renderFrames[i]
 			local fname = "frame_" + (formattedPrint rf format:"03d") + ".png"
