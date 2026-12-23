@@ -146,13 +146,33 @@
 		addBox "fence_rail_top" [0, 76.5, 7.0] 172 2.2 2.2 mFence
 		addBox "fence_rail_bot" [0, 76.5, 3.4] 172 2.2 2.2 mFence
 
-		addConeRotY "tree_trunk" [-92, 56, 0] 3.2 2.0 16.0 0 mTrunk
-		addSphere "tree_crown1" [-92, 56, 23.0] 9.5 mLeaf1 segs:20
-		addSphere "tree_crown2" [-100, 55, 20.5] 5.5 mLeaf2 segs:16
-		addSphere "tree_crown3" [-84, 55, 21.0] 5.8 mLeaf3 segs:16
+		-- Three trees: left, right and one behind the fence
+		addConeRotY "tree1_trunk" [-92, 56, 0] 3.2 2.0 16.0 0 mTrunk
+		addSphere "tree1_crown1" [-92, 56, 23.0] 9.5 mLeaf1 segs:20
+		addSphere "tree1_crown2" [-100, 55, 20.5] 5.5 mLeaf2 segs:16
+		addSphere "tree1_crown3" [-84, 55, 21.0] 5.8 mLeaf3 segs:16
 
-		addCyl "haystack_base" [70, 40, 0] 6.5 7.0 mHay
-		addEllipsoid "haystack_top" [70, 40, 8.0] 7.0 1.0 1.0 0.75 mHayTop segs:20
+		addConeRotY "tree2_trunk" [100, 62, 0] 3.0 1.9 17.0 0 mTrunk
+		addSphere "tree2_crown1" [100, 62, 24.0] 8.8 mLeaf2 segs:20
+		addSphere "tree2_crown2" [108, 61, 21.2] 5.0 mLeaf1 segs:16
+		addSphere "tree2_crown3" [92, 61, 21.8] 5.2 mLeaf3 segs:16
+
+		addConeRotY "tree3_trunk" [-48, 94, 0] 2.4 1.5 12.0 0 mTrunk
+		addSphere "tree3_crown1" [-48, 94, 16.5] 6.2 mLeaf3 segs:18
+		addSphere "tree3_crown2" [-54, 94, 14.5] 3.8 mLeaf2 segs:14
+		addSphere "tree3_crown3" [-42, 93.5, 15.0] 4.0 mLeaf1 segs:14
+
+		-- Bushes
+		addEllipsoid "bush1" [-118, 44, 2.2] 3.4 1.5 1.0 0.7 mLeaf2 segs:14
+		addEllipsoid "bush2" [30, 60, 2.2] 3.2 1.5 1.0 0.7 mLeaf3 segs:14
+		addEllipsoid "bush3" [118, 46, 2.2] 3.0 1.5 1.0 0.7 mLeaf1 segs:14
+
+		-- Haystacks: two stacks with round bases and conical tops
+		addCyl "haystack_r_base" [72, 42, 0] 7.0 5.5 mHay
+		addConeRotY "haystack_r_top" [72, 42, 5.5] 7.0 1.3 5.5 0 mHayTop
+
+		addCyl "haystack_l_base" [-62, 50, 0] 4.8 4.0 mHay
+		addConeRotY "haystack_l_top" [-62, 50, 4.0] 4.8 1.0 4.2 0 mHayTop
 
 		addSphere "moon" [78, 135, 68] 11.0 mMoon segs:24
 		local starPos = #([-72, 140, 80], [-38, 145, 60], [-105, 135, 58], [18, 145, 82], [42, 140, 55])
@@ -160,13 +180,16 @@
 			addSphere ("star_" + (i as string)) starPos[i] 1.1 mStar segs:8
 		)
 
-		-- Grass tuft in front of the cow's muzzle
-		addConeRotY "grass_1" [-14.5, -1.2, 0] 0.55 0.0 5.0 0 mGrass
-		addConeRotY "grass_2" [-15.2, -1.8, 0] 0.50 0.0 4.6 0 mGrass
-		addConeRotY "grass_3" [-13.7, -1.7, 0] 0.50 0.0 5.3 0 mGrass
+		-- Small grass tufts
+		addConeRotY "grass_l_1" [-24.5, -2.2, 0] 0.55 0.0 5.0 0 mGrass
+		addConeRotY "grass_l_2" [-25.3, -2.8, 0] 0.50 0.0 4.5 0 mGrass
+		addConeRotY "grass_l_3" [-23.7, -2.7, 0] 0.50 0.0 5.4 0 mGrass
+		addConeRotY "grass_r_1" [32.5, 5.2, 0] 0.55 0.0 4.8 0 mGrass
+		addConeRotY "grass_r_2" [33.3, 4.6, 0] 0.50 0.0 4.3 0 mGrass
+		addConeRotY "grass_r_3" [31.7, 4.6, 0] 0.50 0.0 5.1 0 mGrass
 		note "ground and environment created"
 
-		-- Cow: root on the ground, parts local to the root
+		-- Cow: root on the ground, all parts local to the root
 		local cowRoot = Dummy pos:[0,0,0] name:"cow_root"
 		addEllipsoidP "cow_body" [0, 0, 8.5] 5.5 1.65 0.9 1.05 mCowBody cowRoot segs:24
 		addEllipsoidP "cow_spot1" [-2.8, -4.15, 10.4] 2.0 1.25 0.18 1.05 mCowSpot cowRoot segs:16
@@ -188,16 +211,15 @@
 		addConeRotYP "cow_tail" [8.4, 0.6, 10.2] 0.9 0.35 8.0 130 mCowBody cowRoot
 		addEllipsoidP "cow_tail_tip" [14.5, 0.6, 5.0] 1.1 0.85 0.8 1.4 mCowSpot cowRoot segs:14
 
-		local headRoot = Dummy pos:[0,0,0] name:"cow_head_root"
-		addEllipsoidP "cow_head" [-3.4, 0, -0.4] 4.0 1.0 0.85 1.05 mCowBody headRoot segs:20
-		addEllipsoidP "cow_muzzle" [-6.8, -0.4, -1.6] 2.1 1.15 0.9 0.75 mCowPink headRoot segs:16
-		addSphereP "cow_nostril_l" [-8.4, -1.55, -1.35] 0.38 mEye headRoot segs:10
-		addSphereP "cow_nostril_r" [-8.4, -0.75, -1.35] 0.38 mEye headRoot segs:10
-		addSphereP "cow_eye" [-3.8, -3.25, 0.9] 0.55 mEye headRoot segs:12
-		addEllipsoidP "cow_ear" [-3.0, -2.3, 2.8] 1.4 0.9 0.55 1.2 mCowBody headRoot segs:14
-		addConeRotYP "cow_horn" [-3.8, -1.2, 3.5] 0.55 0.0 2.0 0 mHorn headRoot
-		headRoot.parent = cowRoot
-		headRoot.pos = [-9.8, 0, 12.0]
+		-- Head and neck are rigidly parented to cowRoot, so the head cannot detach
+		addEllipsoidP "cow_neck" [-9.0, 0, 11.2] 2.8 1.1 0.85 1.2 mCowBody cowRoot segs:16
+		addEllipsoidP "cow_head" [-12.6, 0, 11.8] 4.2 1.0 0.85 1.05 mCowBody cowRoot segs:20
+		addEllipsoidP "cow_muzzle" [-16.4, -0.5, 10.4] 2.1 1.1 0.9 0.75 mCowPink cowRoot segs:16
+		addSphereP "cow_nostril_l" [-18.1, -1.45, 10.5] 0.38 mEye cowRoot segs:10
+		addSphereP "cow_nostril_r" [-18.1, -0.55, 10.5] 0.38 mEye cowRoot segs:10
+		addSphereP "cow_eye" [-13.0, -3.45, 12.6] 0.55 mEye cowRoot segs:12
+		addEllipsoidP "cow_ear" [-11.8, -2.4, 15.0] 1.4 0.9 0.55 1.2 mCowBody cowRoot segs:14
+		addConeRotYP "cow_horn" [-12.6, -1.2, 15.4] 0.6 0.0 2.4 0 mHorn cowRoot
 		note "cow created"
 
 		-- UFO: root at saucer center, parts local
@@ -224,7 +246,6 @@
 		note "beam created"
 
 		-- Animation keys (sampled per frame with smoothstep to avoid overshoot)
-		local ufoX = -2.5
 		local ufoXFrames = #(0, 90, 100)
 		local ufoXVals   = #(-2.5, -2.5, 50.0)
 		local ufoZFrames = #(0, 16, 22, 28, 34, 90, 100)
@@ -235,10 +256,7 @@
 		local cowZFrames = #(0, 44, 64, 82, 90, 100)
 		local cowZVals   = #(0.0, 0.0, 23.0, 23.0, 0.0, 0.0)
 		local cowRotFrames = #(0, 44, 52, 58, 64, 67, 70, 73, 76, 82, 100)
-		local cowRotVals   = #(0.0, 0.0, 8.0, -8.0, 0.0, 5.0, -5.0, 4.0, 0.0, 0.0, 0.0)
-
-		local headRotFrames = #(0, 6, 12, 18, 24, 30, 36, 40, 44, 76, 82, 86, 90, 94, 100)
-		local headRotVals   = #(-48.0, -54.0, -48.0, -54.0, -48.0, -54.0, -48.0, -10.0, 8.0, 8.0, 4.0, -30.0, -48.0, -54.0, -48.0)
+		local cowRotVals   = #(0.0, 0.0, 6.0, -6.0, 0.0, 4.0, -4.0, 3.0, 0.0, 0.0, 0.0)
 
 		local beamFrames = #(0, 24, 36, 76, 82, 100)
 		local beamVals   = #(0.001, 0.001, 1.0, 1.0, 0.001, 0.001)
@@ -250,14 +268,12 @@
 				local ur = sampleKeys ufoRotFrames ufoRotVals fr
 				local cz = sampleKeys cowZFrames cowZVals fr
 				local cr = sampleKeys cowRotFrames cowRotVals fr
-				local hr = sampleKeys headRotFrames headRotVals fr
 				local bs = sampleKeys beamFrames beamVals fr
 				at time fr (
 					ufoRoot.pos = [ux, 0, uz]
 					ufoRoot.rotation = eulerAngles 0 ur 0
 					cowRoot.pos = [0, 0, cz]
 					cowRoot.rotation = eulerAngles 0 cr 0
-					headRoot.rotation = eulerAngles 0 hr 0
 					beam.scale = [1, 1, bs]
 				)
 			)
