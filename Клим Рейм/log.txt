@@ -1,0 +1,4 @@
+=== start #(2026, 12, 3, 23, 22, 34, 57, 743)
+out dir: C:\Users\Ольга\Desktop\графика и анимация\оля\RGR\Клим Рейм\
+ERROR: -- Unable to convert: (color 22 56 40) to type: Float
+ok=false
