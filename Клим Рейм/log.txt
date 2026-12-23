@@ -1,4 +1,4 @@
-=== start #(2026, 12, 3, 23, 22, 58, 6, 866)
+=== start #(2026, 12, 3, 23, 23, 13, 46, 21)
 out dir: C:\Users\Ольга\Desktop\графика и анимация\оля\RGR\Клим Рейм\
 materials created
 ground and environment created
@@ -9,8 +9,9 @@ animation keys created
 removed old frames: 13
 saved scene_ufo_cow.max (before render)
 rendered frame_000.png
-rendered frame_008.png
-rendered frame_016.png
+rendered frame_010.png
+rendered frame_013.png
+rendered frame_020.png
 rendered frame_028.png
 rendered frame_036.png
 rendered frame_044.png
@@ -21,6 +22,7 @@ rendered frame_078.png
 rendered frame_084.png
 rendered frame_090.png
 rendered frame_100.png
+rendered frame_110.png
 temporary render camera removed
 saved scene_ufo_cow.max (after render)
 DONE
